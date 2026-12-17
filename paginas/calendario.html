@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario | Rio Cuarto Fighting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../datos/torneos.js"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans">
+
+  <div id="menu"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-16 space-y-16">
+    <div>
+      <h1 class="text-4xl font-extrabold mb-2">Calendario de torneos</h1>
+      <p class="text-neutral-400">Próximos torneos, inscripciones y resultados.</p>
+    </div>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-6 text-orange-500">Próximos y en curso</h2>
+      <div id="proximos" class="space-y-4"></div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-6 text-neutral-300">Finalizados</h2>
+      <div id="finalizados" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <footer class="text-center py-6 text-neutral-500 border-t border-neutral-800">
+    Rio Cuarto Fighting
+  </footer>
+
+  <script>
+    const meses = ["ENE","FEB","MAR","ABR","MAY","JUN","JUL","AGO","SEP","OCT","NOV","DIC"];
+
+    const etiquetas = {
+      proximo: ["Próximo", "bg-orange-600 text-white"],
+      en_curso: ["En curso", "bg-red-600 text-white"],
+      finalizado: ["Finalizado", "bg-neutral-700 text-neutral-300"]
+    };
+
+    function tarjeta(t) {
+      const partes = t.fecha.split("-");
+      const dia = partes[2];
+      const mes = meses[parseInt(partes[1], 10) - 1];
+      const etiqueta = etiquetas[t.estado] || etiquetas.proximo;
+      const costo = t.costo > 0 ? "$" + t.costo : "Gratis";
+      const boton = t.challonge
+        ? `<a href="${t.challonge}" target="_blank" class="inline-block px-5 py-2 bg-orange-600 hover:bg-orange-500 font-bold uppercase tracking-wider text-sm transition hover:-translate-y-1" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);">${t.estado === "finalizado" ? "Ver bracket" : "Inscribirme"}</a>`
+        : "";
+      const pago = t.pago && t.estado !== "finalizado"
+        ? `<p class="text-sm text-neutral-400 mt-2">Pago: ${t.pago}</p>`
+        : "";
+
+      return `
+        <div class="flex gap-5 p-5 bg-neutral-900 border-l-4 border-orange-600">
+          <div class="text-center min-w-[64px]">
+            <div class="text-3xl font-extrabold">${dia}</div>
+            <div class="text-sm text-orange-500 font-bold">${mes}</div>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <h3 class="text-xl font-bold">${t.nombre}</h3>
+              <span class="px-3 py-1 text-xs font-bold uppercase ${etiqueta[1]}">${etiqueta[0]}</span>
+            </div>
+            <p class="text-neutral-400 mt-1">${t.juego} · ${t.hora} hs · ${t.lugar} · ${costo}</p>
+            ${pago}
+            <div class="mt-3">${boton}</div>
+          </div>
+        </div>`;
+    }
+
+    const proximos = TORNEOS
+      .filter(t => t.estado !== "finalizado")
+      .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+    const finalizados = TORNEOS
+      .filter(t => t.estado === "finalizado")
+      .sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+    document.getElementById("proximos").innerHTML = proximos.length
+      ? proximos.map(tarjeta).join("")
+      : `<p class="text-neutral-500">Todavía no hay torneos programados.</p>`;
+
+    document.getElementById("finalizados").innerHTML = finalizados.length
+      ? finalizados.map(tarjeta).join("")
+      : `<p class="text-neutral-500">Todavía no hay torneos finalizados.</p>`;
+  </script>
+  <script src="../js/menu.js"></script>
+</body>
+</html>

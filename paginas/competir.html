@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competir en R4F | Rio Cuarto Fighting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans">
+
+  <div id="menu"></div>
+
+  <main class="max-w-4xl mx-auto px-4 py-16 space-y-14">
+
+    <div>
+      <h1 class="text-4xl md:text-5xl font-extrabold mb-3">Competir en R4F</h1>
+      <p class="text-neutral-400 text-lg">Todo lo que necesitás saber para anotarte, jugar y sumar puntos en el circuito.</p>
+    </div>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4 text-orange-500">Cómo inscribirte</h2>
+      <div class="p-6 bg-neutral-900 border-l-4 border-orange-600 space-y-3 text-neutral-300 leading-relaxed">
+        <p>La inscripción se hace por Challonge. Entrás al calendario, elegís el torneo y tocás el botón Inscribirme. Te lleva a la página del torneo en Challonge.</p>
+        <p>Si es tu primera vez, necesitás crear una cuenta gratuita en Challonge. Es rápido y se hace una sola vez. Después te anotás en todos los torneos con la misma cuenta.</p>
+        <p>Si el torneo tiene costo, en el calendario vas a ver el monto y cómo pagarlo.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4 text-orange-500">Formato de los torneos</h2>
+      <div class="p-6 bg-neutral-900 border-l-4 border-orange-600 space-y-3 text-neutral-300 leading-relaxed">
+        <p>Los torneos son de eliminación doble, con winners bracket y losers bracket. Para quedar eliminado hay que perder dos veces.</p>
+        <p>En las pools, los sets son al mejor de tres, o sea FT2: gana el primero que llega a dos victorias.</p>
+        <p>Desde el top 8 en adelante, los sets son FT3, al mejor de cinco, incluida la final.</p>
+        <p>La gran final tiene reset: si gana el jugador que venía del losers bracket, se juega un set más para definir al campeón.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4 text-orange-500">Sistema de puntuación</h2>
+      <div class="p-6 bg-neutral-900 border-l-4 border-orange-600 space-y-4 text-neutral-300 leading-relaxed">
+        <p>En cada torneo suman puntos solo los que llegan al top 8. Esos puntos se acumulan durante el año y arman el ranking de cada disciplina, que podés ver en el tablero.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="text-neutral-400 uppercase text-sm">
+              <tr><th class="py-2 pr-4">Puesto</th><th class="py-2">Puntos</th></tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-800">
+              <tr><td class="py-2 pr-4">1º</td><td class="py-2 font-bold text-orange-500">20</td></tr>
+              <tr><td class="py-2 pr-4">2º</td><td class="py-2 font-bold text-orange-500">16</td></tr>
+              <tr><td class="py-2 pr-4">3º</td><td class="py-2 font-bold text-orange-500">13</td></tr>
+              <tr><td class="py-2 pr-4">4º</td><td class="py-2 font-bold text-orange-500">10</td></tr>
+              <tr><td class="py-2 pr-4">5º y 6º</td><td class="py-2 font-bold text-orange-500">7</td></tr>
+              <tr><td class="py-2 pr-4">7º y 8º</td><td class="py-2 font-bold text-orange-500">4</td></tr>
+              <tr><td class="py-2 pr-4">9º en adelante</td><td class="py-2 font-bold text-neutral-500">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4 text-orange-500">Desempates</h2>
+      <div class="p-6 bg-neutral-900 border-l-4 border-orange-600 space-y-3 text-neutral-300 leading-relaxed">
+        <p>Si dos jugadores terminan el año con los mismos puntos, se define así, en este orden:</p>
+        <ol class="list-decimal list-inside space-y-1">
+          <li>Quien haya ganado más torneos.</li>
+          <li>Quien tenga más podios.</li>
+          <li>Quien tenga el mejor resultado en el último torneo del año.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4 text-orange-500">Premios</h2>
+      <div class="p-6 bg-neutral-900 border-l-4 border-orange-600 space-y-4 text-neutral-300 leading-relaxed">
+        <p>Los premios se entregan una sola vez, al cerrar el circuito del año, y salen del pozo armado con las inscripciones de todos los torneos. Se reparten según el ranking anual.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="text-neutral-400 uppercase text-sm">
+              <tr><th class="py-2 pr-4">Destino</th><th class="py-2">Porcentaje del pozo</th></tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-800">
+              <tr><td class="py-2 pr-4">Campeón del ranking</td><td class="py-2 font-bold text-orange-500">45%</td></tr>
+              <tr><td class="py-2 pr-4">Segundo puesto</td><td class="py-2 font-bold text-orange-500">25%</td></tr>
+              <tr><td class="py-2 pr-4">Tercer puesto</td><td class="py-2 font-bold text-orange-500">15%</td></tr>
+              <tr><td class="py-2 pr-4">Organización</td><td class="py-2 font-bold text-neutral-400">15%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>El porcentaje que se queda la organización cubre el tiempo y el trabajo de armar los torneos.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-bold mb-4 text-orange-500">Puntualidad y conducta</h2>
+      <div class="p-6 bg-neutral-900 border-l-4 border-orange-600 space-y-3 text-neutral-300 leading-relaxed">
+        <p>Cada jugador tiene 5 minutos de tolerancia para presentarse a su set. Si pasado ese tiempo no aparece, queda descalificado.</p>
+        <p>El ambiente es relajado y con onda, y un poco de show entre jugadores es parte de la gracia. Lo único que no se permite son los insultos personales ni la discriminación. La organización puede sacar del torneo a quien se pase de la raya.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 text-neutral-500 border-t border-neutral-800">
+    Rio Cuarto Fighting
+  </footer>
+<script src="../js/menu.js"></script>
+</body>
+</html>

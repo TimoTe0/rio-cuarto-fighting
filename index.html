@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rio Cuarto Fighting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="datos/datos.js"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans">
+
+<div id="menu"></div>
+
+    <header class="relative flex items-center justify-center min-h-[70vh] bg-black overflow-hidden">
+    <div id="fondoA" class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100"></div>
+    <div id="fondoB" class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0"></div>
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative text-center px-4">
+      <h1 class="text-5xl md:text-7xl font-extrabold tracking-wide drop-shadow-lg">Rio Cuarto Fighting</h1>
+      <p class="mt-4 text-neutral-300 text-lg">Torneos y comunidad de juegos de pelea.</p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-16 space-y-20">
+    <section id="nosotros" class="grid gap-8 md:grid-cols-2 items-center">
+      <div>
+        <h2 class="text-3xl font-bold mb-4">Quiénes somos</h2>
+        <p class="text-neutral-300 leading-relaxed">
+          Somos Tomas, Martin y Miqueas, los 3 unidos por una sola pasion que buscamos reactivar en la ciudad. Formamos una comunidad de jugadores de fighting games en Río Cuarto. Organizamos torneos y realizamos un circuito anual donde mostramos a los jugadores mas destacados por cada disciplina. Nos juntamos a competir, aprender y pasarla bien.
+        </p>
+        <p class="text-neutral-400 leading-relaxed mt-4">
+          Si recién arrancás o ya sos veterano, hay lugar para vos.
+        </p>
+      </div>
+      <div class="h-56 bg-neutral-800 border-l-4 border-orange-600"></div>
+    </section>
+
+    <section id="juegos">
+      <h2 class="text-3xl font-bold mb-6">Juegos y disciplinas</h2>
+      <div id="tarjetas" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+
+    <section id="contacto">
+      <h2 class="text-3xl font-bold mb-6">Contacto y redes</h2>
+      <div id="enlaces" class="flex flex-wrap gap-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="text-center py-6 text-neutral-500 border-t border-neutral-800">
+    Rio Cuarto Fighting
+  </footer>
+
+  <script>
+    const fotos = DATOS.portadas || [];
+    const capas = [document.getElementById("fondoA"), document.getElementById("fondoB")];
+    let actual = 0;
+    let capaVisible = 0;
+
+    if (fotos.length > 0) {
+      capas[0].style.backgroundImage = `url('${fotos[0]}')`;
+    }
+
+    if (fotos.length > 1) {
+      setInterval(() => {
+        actual = (actual + 1) % fotos.length;
+        const siguiente = 1 - capaVisible;
+        capas[siguiente].style.backgroundImage = `url('${fotos[actual]}')`;
+        capas[siguiente].classList.replace("opacity-0", "opacity-100");
+        capas[capaVisible].classList.replace("opacity-100", "opacity-0");
+        capaVisible = siguiente;
+      }, 5000);
+    }
+    document.getElementById("tarjetas").innerHTML = DATOS.juegos.map(g => `
+      <div class="rounded-xl border border-neutral-800 bg-neutral-900 overflow-hidden">
+        ${g.imagen ? `<img src="${g.imagen}" alt="${g.nombre}" class="w-full h-40 object-cover">` : `<div class="h-40 bg-neutral-800"></div>`}
+        <div class="p-4">
+          <h3 class="text-xl font-bold">${g.nombre}</h3>
+          <p class="text-neutral-400 mt-1">${g.descripcion}</p>
+        </div>
+      </div>`).join("");
+
+    const c = DATOS.contacto;
+    const botones = [
+      ["Email", "mailto:" + c.email],
+      ["Instagram", c.instagram],
+      ["Discord", c.discord],
+      ["Twitch", c.twitch],
+      ["WhatsApp", c.whatsapp]
+    ];
+    document.getElementById("enlaces").innerHTML = botones.map(([t, u]) => `
+            <a href="${u}" target="_blank" class="px-6 py-3 bg-orange-600 hover:bg-orange-500 font-bold uppercase tracking-wider text-sm transition hover:-translate-y-1" style="clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);">${t}</a>`).join("");
+  </script>
+  <script src="js/menu.js"></script>
+</body>`
+</html>

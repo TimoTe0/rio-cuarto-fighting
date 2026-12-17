@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablero | Rio Cuarto Fighting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../datos/datos.js"></script>
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans">
+
+  <div id="menu"></div>
+
+  <main class="max-w-5xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-extrabold mb-2">Tablero de puntos <span id="anio"></span></h1>
+    <p class="text-neutral-400 mb-8">Puntos acumulados en el circuito del año, por disciplina.</p>
+
+    <div id="pestanas" class="flex flex-wrap gap-3 mb-8"></div>
+
+    <div class="overflow-x-auto rounded-xl border border-neutral-800">
+      <table class="w-full text-left">
+        <thead class="bg-neutral-900 text-neutral-400 uppercase text-sm">
+          <tr>
+            <th class="p-4">#</th>
+            <th class="p-4">Participante</th>
+            <th class="p-4 text-right">Puntos</th>
+          </tr>
+        </thead>
+        <tbody id="filas" class="divide-y divide-neutral-800"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="text-center py-6 text-neutral-500 border-t border-neutral-800">
+    Rio Cuarto Fighting
+  </footer>
+
+  <script>
+    document.getElementById("anio").textContent = DATOS.anio;
+
+    const disciplinas = [...new Set(DATOS.jugadores.map(j => j.disciplina))];
+    let activa = disciplinas[0];
+
+    function dibujar() {
+      document.getElementById("pestanas").innerHTML = disciplinas.map(d => `
+        <button data-disciplina="${d}" class="px-5 py-2 font-bold uppercase tracking-wider text-sm transition hover:-translate-y-1 ${d === activa ? 'bg-orange-600 text-white' : 'bg-neutral-800 text-neutral-300 hover:bg-orange-600 hover:text-white'}" style="clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);">${d}</button>`).join("");
+
+      const jugadores = DATOS.jugadores
+        .filter(j => j.disciplina === activa)
+        .sort((a, b) => b.puntos - a.puntos);
+
+      document.getElementById("filas").innerHTML = jugadores.map((j, i) => `
+        <tr class="hover:bg-neutral-900">
+          <td class="p-4 font-bold text-orange-500">${i + 1}</td>
+          <td class="p-4">${j.nombre}</td>
+          <td class="p-4 text-right font-semibold">${j.puntos}</td>
+        </tr>`).join("");
+
+      document.querySelectorAll("#pestanas button").forEach(b => {
+        b.addEventListener("click", () => {
+          activa = b.dataset.disciplina;
+          dibujar();
+        });
+      });
+    }
+
+    dibujar();
+  </script>
+  <script src="../js/menu.js"></script>
+</body>
+</html>
