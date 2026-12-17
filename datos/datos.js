@@ -13,10 +13,10 @@ const DATOS = {
     { nombre: "Mortal kombat", descripcion: "Fútbol 1 contra 1.", imagen: "" }
   ],
   contacto: {
-    email: "contacto@tuevento.com",
-    instagram: "https://instagram.com/tuevento",
-    discord: "https://discord.gg/tuevento",
-    twitch: "https://twitch.tv/tuevento",
-    whatsapp: "https://wa.me/5490000000000"
+    email: "r4.fighting@gmail.com",
+    instagram: "https://instagram.com/r4.fighting",
+    discord: "https://discord.gg/eXNs2nAAMN",
+    twitch: "https://twitch.tv/tomi_soloa",
+    whatsapp: "https://chat.whatsapp.com/GDdS7NoHnjPB5pwaKsOSKy?mode=ems_copy_t"
   }
 };
